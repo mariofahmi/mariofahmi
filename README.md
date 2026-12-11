@@ -197,7 +197,7 @@ Just randomly designing gamification-based educational web applications, board g
 </td>
 </tr>
 <tr>
-<td colspan="2" width="100%" valign="top">
+<td width="50%" valign="top">
 <h3 align="left">🧩🏫 <a href="https://mariofahmi.github.io/puzzlepuzle/">Puzzle Puzzle</a></h3>
 <p>
 <img src="https://img.shields.io/badge/Picture_Puzzle-059669?style=flat-square" alt="Picture Puzzle" />
@@ -212,6 +212,22 @@ Just randomly designing gamification-based educational web applications, board g
 <a href="https://github.com/mariofahmi/puzzlepuzle" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 </p>
 <p align="right"><sub>🗓️ <code>2026-10-04</code></sub></p>
+</td>
+<td width="50%" valign="top">
+<h3 align="left">🧮 <a href="https://mariofahmi.github.io/petualangan-hitung/">Petualangan Hitung Berantai</a></h3>
+<p>
+<img src="https://img.shields.io/badge/Math_Game-0284c7?style=flat-square" alt="Math Game" />
+<img src="https://img.shields.io/badge/Grades_1--6-10b981?style=flat-square" alt="Grades 1-6" />
+<img src="https://img.shields.io/badge/100%25_Offline-f59e0b?style=flat-square" alt="100% Offline" />
+<img src="https://img.shields.io/badge/PDF_Report-8b5cf6?style=flat-square" alt="PDF Report" />
+</p>
+<p>Educational chain-calculation math game for Grades 1–6 in a single standalone HTML file (100% offline, zero installation, no external dependencies).</p>
+<p align="left">
+<a href="https://mariofahmi.github.io/petualangan-hitung/" target="_blank"><img src="https://img.shields.io/badge/▶_Play_Online-10B981?style=for-the-badge&logoColor=white" alt="Play Online"/></a>
+&nbsp;
+<a href="https://github.com/mariofahmi/petualangan-hitung" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</p>
+<p align="right"><sub>🗓️ <code>2026-12-11</code></sub></p>
 </td>
 </tr>
 </table>
