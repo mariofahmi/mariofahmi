@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 generate_chart.py
-Fetches GitHub traffic data for all public repos, updates the
-"Most Visited" section in README.md, and generates assets/traffic-chart.svg.
+Fetches GitHub traffic data (views & clones) for all owner public repos, updates
+the "Most Visited" cache-buster in README.md, and generates assets/traffic-chart.svg.
 """
 
+import html
 import os
 import re
 import subprocess
@@ -27,45 +28,64 @@ REPO_LABELS = {
     "PyDuel-Battle-of-Algorithms": "🐍 PyDuel: Battle of Algorithms",
     "CivicQUEST": "🏛️ CivicQUEST",
     "Pahlawan-Cilik-Siaga-Lingkungan": "🌱🦸 Pahlawan Cilik Siaga Lingkungan",
+    "82-Tokoh-Dunia": "👑🌍 82 Tokoh Dunia",
+    "TTS-VCT-PPKN": "🧩 TTS VCT PPKn",
+    "puzzlepuzle": "🧩🏫 Puzzle Puzzle",
+    "petualangan-hitung": "🧮 Petualangan Hitung Berantai",
     "webgis-pesisir-tuban": "🛰️ WebGIS Pesisir Tuban",
     "Titen-Laku-Jawa": "🗓️ Titen Laku Jawa",
     "Metode-Penelitian-Sosial": "🔬 Metode Penelitian Sosial",
     "NetWorth-Anda": "💰 NetWorth Anda",
+    "mariofahmi-edu-skill-forge": "⚒️ Edu Skill Forge",
+    "skillISO": "📋 OBE Course Contract Skill",
+    "skillISORPS": "📑 OBE 2026 RPS Skill",
+    "Skillrublikpenilaian": "⚖️ OBE Assessment Rubric Skill",
+    "skilluts": "📝 OBE Midterm Exam (UTS) Skill",
+    "skillUAS": "🎓 OBE Final Exam (UAS) Skill",
+    "skilljurnalperkuliahan": "📖 OBE Lecture Journal Skill",
 }
 
-REPO_DESCRIPTIONS = {
-    "bogaseri": "An interactive web-based board game teaching Indonesian traffic safety.",
-    "Ular-Tangga-PIS": "An educational Snakes &amp; Ladders game for Introduction to Social Sciences.",
-    "SIAPA-INGIN-MENJADI-KAISAR-IPS": 'A "Who Wants to Be a Millionaire"-style quiz game on Social Studies (IPS).',
-    "Simulasi-Peradilan-Semu-PPKn-": "An interactive moot court simulation for PPKn UNIROW Tuban students.",
-    "Siapa-yang-Ingin-Menjadi-Mahaguru": "An educational quiz game exploring the history of teachers and the AI revolution.",
-    "PyDuel-Battle-of-Algorithms": "An educational Python and algorithms game — speed-duel against PyBot AI.",
-    "CivicQUEST": "A PPKn education game featuring Survival Quiz, RPG Ethics Dilemma, and Boss Battle.",
-    "Pahlawan-Cilik-Siaga-Lingkungan": "An educational gamification web app for children&#39;s 3R awareness and waste management.",
-    "webgis-pesisir-tuban": "An interactive coastal mapping portal with Leaflet &amp; Gemini AI Assistant.",
-    "Titen-Laku-Jawa": "A precise application for calculating traditional Javanese time cycles.",
-    "Metode-Penelitian-Sosial": "An interactive platform that guides students and researchers in understanding social research paradigms, preventing methodological bias, and drafting research methods with ease.",
-    "NetWorth-Anda": "A modern, privacy-first personal wealth tracker and financial freedom planner.",
-}
 
-REPO_URLS = {
-    r: f"https://mariofahmi.github.io/{r}/" for r in REPO_LABELS
-}
+def get_owner_repos():
+    """Auto-discover all non-fork owner repos and merge with REPO_LABELS."""
+    discovered = []
+    url = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner"
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code == 200:
+            for item in r.json():
+                name = item.get("name", "")
+                if name and not item.get("fork") and name != USERNAME:
+                    discovered.append(name)
+        else:
+            print(f"  [HTTP {r.status_code}] Unable to list owner repos: {r.text[:80]}")
+    except Exception as e:
+        print(f"Error listing owner repos: {e}")
 
-def get_traffic(repo):
-    url = f"https://api.github.com/repos/{USERNAME}/{repo}/traffic/views"
+    seen = set()
+    merged = []
+    for name in list(REPO_LABELS.keys()) + discovered:
+        if name not in seen:
+            seen.add(name)
+            merged.append(name)
+    return merged
+
+
+def get_traffic_metric(repo, metric):
+    url = f"https://api.github.com/repos/{USERNAME}/{repo}/traffic/{metric}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code == 200:
             data = r.json()
-            return data.get("count", 0), data.get("uniques", 0)
-        else:
-            print(f"  [HTTP {r.status_code}] Unable to fetch {repo}: {r.text[:80]}")
+            return data.get("count", 0), data.get("uniques", 0), False
+        print(f"  [HTTP {r.status_code}] Unable to fetch {repo}/{metric}: {r.text[:80]}")
+        return 0, 0, r.status_code in (401, 403)
     except Exception as e:
-        print(f"Error fetching {repo}: {e}")
-    return 0, 0
+        print(f"Error fetching {repo}/{metric}: {e}")
+    return 0, 0, False
 
-def generate_svg(top_repos, total_all_views):
+
+def generate_svg(top_repos, total_all, total_views, total_clones):
     W = 780
     H = 296
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -73,23 +93,40 @@ def generate_svg(top_repos, total_all_views):
     bars_svg = ""
     start_y = 72
     row_height = 64
-    max_views = max([r[0] for r in top_repos] + [1])
+    max_total = max([r["total"] for r in top_repos[:3]] + [1])
     bar_max_width = 692
 
     medals = ["🥇 #1", "🥈 #2", "🥉 #3"]
     rank_colors = ["#fbbf24", "#38bdf8", "#fb923c"]
     rank_bg_opacities = ["#f59e0b", "#38bdf8", "#f97316"]
 
-    for i, (views, uniques, repo) in enumerate(top_repos[:3]):
+    for i, item in enumerate(top_repos[:3]):
         y = start_y + i * row_height
-        bar_w = max(18, int((views / max_views) * bar_max_width))
-        label = REPO_LABELS.get(repo, repo)
-        medal = medals[i] if i < len(medals) else f"#{i+1}"
+        total = item["total"]
+        views = item["views"]
+        clones = item["clones"]
+        u_views = item["u_views"]
+        u_clones = item["u_clones"]
+        repo = item["repo"]
+
+        bar_w = 18 if total == 0 else max(18, int((total / max_total) * bar_max_width))
+        raw_label = REPO_LABELS.get(repo, f"📦 {repo}")
+        safe_label = html.escape(raw_label, quote=True)
+        medal = medals[i] if i < len(medals) else f"#{i + 1}"
         col = rank_colors[i] if i < len(rank_colors) else "#94a3b8"
         bg_col = rank_bg_opacities[i] if i < len(rank_bg_opacities) else "#334155"
 
+        if views > 0 and clones > 0:
+            metric_markup = f'{total} hits <tspan fill="#64748b" font-weight="normal" font-size="11">({views}v · {clones}c)</tspan>'
+        elif views > 0:
+            metric_markup = f'{views} views <tspan fill="#64748b" font-weight="normal" font-size="11">({u_views} unique)</tspan>'
+        elif clones > 0:
+            metric_markup = f'{clones} clones <tspan fill="#64748b" font-weight="normal" font-size="11">({u_clones} unique)</tspan>'
+        else:
+            metric_markup = '0 hits <tspan fill="#64748b" font-weight="normal" font-size="11">(0 unique)</tspan>'
+
         bars_svg += f'''
-  <!-- Row {i+1}: {label} -->
+  <!-- Row {i+1}: {safe_label} -->
   <g transform="translate(32, {y})">
     <rect width="716" height="56" rx="10" fill="#0f172a" fill-opacity="0.75" stroke="#334155" stroke-width="0.8"/>
     
@@ -98,10 +135,10 @@ def generate_svg(top_repos, total_all_views):
     <text x="37" y="24" fill="{col}" font-size="11" font-weight="bold" font-family="system-ui, sans-serif" text-anchor="middle">{medal}</text>
     
     <!-- Project Title (Generous unobstructed space) -->
-    <text x="72" y="24" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">{label}</text>
+    <text x="72" y="24" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">{safe_label}</text>
     
-    <!-- Views Metric -->
-    <text x="704" y="24" fill="{col}" font-size="12.5" font-weight="bold" font-family="monospace" text-anchor="end">{views} views <tspan fill="#64748b" font-weight="normal" font-size="11">({uniques} unique)</tspan></text>
+    <!-- Traffic Metric -->
+    <text x="704" y="24" fill="{col}" font-size="12.5" font-weight="bold" font-family="monospace" text-anchor="end">{metric_markup}</text>
     
     <!-- Progress Bar (Dedicated bottom tier, immune to text overlap) -->
     <rect x="12" y="38" width="692" height="7" rx="3.5" fill="#1e293b"/>
@@ -109,6 +146,7 @@ def generate_svg(top_repos, total_all_views):
   </g>
 '''
 
+    pill_unit = "views" if (total_clones == 0 and total_views > 0) else "hits"
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
   <defs>
     <!-- Deep Glassmorphism Gradient Background -->
@@ -174,12 +212,12 @@ def generate_svg(top_repos, total_all_views):
 
     <!-- Header Titles -->
     <text x="38" y="16" fill="url(#titleGrad)" font-size="15" font-weight="800" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" letter-spacing="0.3px">Most Popular Projects</text>
-    <text x="38" y="29" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, sans-serif">Last 14 Days Activity · High Traffic Ranking</text>
+    <text x="38" y="29" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, sans-serif">Last 14 Days Activity · Views &amp; Clones Ranking</text>
 
     <!-- Right Header Pill -->
-    <rect x="510" y="2" width="206" height="26" rx="13" fill="#1e293b" fill-opacity="0.7" stroke="#334155" stroke-width="0.8"/>
-    <text x="613" y="19" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="600" text-anchor="middle">
-      <tspan fill="#38bdf8" font-weight="bold">{total_all_views}</tspan> views · {now}
+    <rect x="484" y="2" width="232" height="26" rx="13" fill="#1e293b" fill-opacity="0.7" stroke="#334155" stroke-width="0.8"/>
+    <text x="600" y="19" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="600" text-anchor="middle">
+      <tspan fill="#38bdf8" font-weight="bold">{total_all}</tspan> {pill_unit} · {now}
     </text>
   </g>
 
@@ -201,28 +239,26 @@ def generate_svg(top_repos, total_all_views):
 
   <text x="58" y="283" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, sans-serif">Auto-synced daily via GitHub Actions</text>
   <text x="748" y="283" fill="#475569" font-size="10.5" font-family="system-ui, -apple-system, sans-serif" text-anchor="end">UNIROW Tuban · Mario Fahmi</text>
-</svg>'''
+</svg>
+'''
 
     os.makedirs("assets", exist_ok=True)
     with open("assets/traffic-chart.svg", "w", encoding="utf-8") as f:
         f.write(svg)
     print("assets/traffic-chart.svg generated successfully.")
 
-def update_readme(top3):
+
+def update_readme():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    new_section = f"""### 🔥 Most Visited (Last 14 Days)
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/mariofahmi/mariofahmi/main/assets/traffic-chart.svg?v={today}" alt="Most Popular Projects Traffic Chart" />
-</p>"""
-
     if os.path.exists("README.md"):
         with open("README.md", "r", encoding="utf-8") as f:
             readme = f.read()
 
-        pattern = r"(### 🔥 Most Visited.*?)(?=\r?\n---\s*\r?\n\s*### 🎮 Game Projects)"
-        new_readme = re.sub(pattern, new_section, readme, flags=re.DOTALL)
+        new_readme = re.sub(
+            r"assets/traffic-chart.svg?v=[^s"']+",
+            f"assets/traffic-chart.svg?v={today}",
+            readme,
+        )
 
         if new_readme != readme:
             with open("README.md", "w", encoding="utf-8") as f:
@@ -231,31 +267,59 @@ def update_readme(top3):
         else:
             print("README.md content unchanged or pattern not matched.")
 
+
 def main():
     try:
-        print("Fetching traffic data...")
+        print("Fetching traffic data (views & clones)...")
+        repos = get_owner_repos()
         results = []
+        total_all = 0
         total_views = 0
-        for repo in REPO_LABELS:
-            views, uniques = get_traffic(repo)
-            results.append((views, uniques, repo))
+        total_clones = 0
+        auth_errors = 0
+
+        for repo in repos:
+            views, u_views, v_auth_err = get_traffic_metric(repo, "views")
+            clones, u_clones, c_auth_err = get_traffic_metric(repo, "clones")
+            if v_auth_err:
+                auth_errors += 1
+            if c_auth_err:
+                auth_errors += 1
+            total = views + clones
+            uniques = u_views + u_clones
+            total_all += total
             total_views += views
-            print(f"  {repo}: {views} views, {uniques} unique")
+            total_clones += clones
+            results.append({
+                "total": total,
+                "views": views,
+                "u_views": u_views,
+                "clones": clones,
+                "u_clones": u_clones,
+                "uniques": uniques,
+                "repo": repo,
+            })
+            print(f"  {repo}: {views} views ({u_views} unique), {clones} clones ({u_clones} unique)")
 
-        results.sort(reverse=True)
-        top3 = results[:3]
+        results.sort(
+            key=lambda x: (x["total"], x["views"], x["uniques"]),
+            reverse=True,
+        )
 
-        if total_views == 0 and os.path.exists("assets/traffic-chart.svg"):
-            print("⚠️ Warning: Total views is 0. Token might be missing or API rate-limited. Preserving existing chart.")
+        if auth_errors > 0 and total_all == 0:
+            print(
+                "❌ Error: TRAFFIC_TOKEN returned HTTP 401/403 — please refresh repository secret TRAFFIC_TOKEN. "
+                "Preserving existing chart."
+            )
             return
 
-        # 1. Update README
-        update_readme(top3)
+        if total_all == 0 and os.path.exists("assets/traffic-chart.svg"):
+            print("⚠️ Warning: Total traffic is 0. Preserving existing chart.")
+            return
 
-        # 2. Generate SVG
-        generate_svg(results, total_views)
+        update_readme()
+        generate_svg(results, total_all, total_views, total_clones)
 
-        # 3. Stage changes safely
         try:
             subprocess.run(["git", "add", "README.md", "assets/traffic-chart.svg"], check=False)
             print("Git stage completed successfully.")
@@ -264,7 +328,7 @@ def main():
 
     except Exception as e:
         print(f"Handled exception in main: {e}")
-        # Exit gracefully without throwing unhandled error to prevent GitHub failure emails
+
 
 if __name__ == "__main__":
     main()
