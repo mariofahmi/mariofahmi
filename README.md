@@ -256,25 +256,6 @@ Just randomly designing gamification-based educational web applications, board g
 </td>
 </tr>
 <tr>
-<td colspan="2" width="100%" valign="top">
-<h3 align="left">📚 <a href="https://mariofahmi.github.io/modulajarppkn2026/">Modul Ajar OBE 2026 (Live Web Generator &amp; 62 Course Modules)</a></h3>
-<p>
-<img src="https://img.shields.io/badge/62_Modules-25538C?style=flat-square" alt="62 Modules" />
-<img src="https://img.shields.io/badge/Live_Web_Editor-0284c7?style=flat-square" alt="Live Web Editor" />
-<img src="https://img.shields.io/badge/JSZip_DOCX-10b981?style=flat-square" alt="JSZip DOCX" />
-<img src="https://img.shields.io/badge/Case_Method-8b5cf6?style=flat-square" alt="Case Method" />
-<img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
-</p>
-<p>Interactive web generator, live A4 editor, and catalog of <b>62 complete OBE 2026 Teaching Modules (950,000+ words)</b> for PPKn UNIROW Tuban — featuring 14 Learning Activities per module, Scopus/SINTA journal integrations, 4-step Case Method LKM, client-side Word (<code>.docx</code>) export via JSZip, and AI skill package (<code>/modul-ajar</code>).</p>
-<p align="left">
-<a href="https://mariofahmi.github.io/modulajarppkn2026/" target="_blank"><img src="https://img.shields.io/badge/🚀_Launch_Portal-25538C?style=for-the-badge&logoColor=white" alt="Launch Portal"/></a>
-&nbsp;
-<a href="https://github.com/mariofahmi/modulajarppkn2026" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-</p>
-<p align="right"><sub>🗓️ <code>2026-12-12</code></sub></p>
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <h3 align="left">🛰️ <a href="https://mariofahmi.github.io/webgis-pesisir-tuban/">WebGIS Pesisir Tuban</a></h3>
 <p>
@@ -446,13 +427,32 @@ Just randomly designing gamification-based educational web applications, board g
 </tr>
 <tr>
 <td colspan="2" width="100%" valign="top">
+<h3 align="left">📚 <a href="https://mariofahmi.github.io/modulajarppkn2026/">OBE Teaching Module (Modul Ajar) Skill</a></h3>
+<p>
+<img src="https://img.shields.io/badge/Antigravity_Skill-6366f1?style=flat-square" alt="Antigravity Skill" />
+<img src="https://img.shields.io/badge/62_Modules-25538C?style=flat-square" alt="62 Modules" />
+<img src="https://img.shields.io/badge/Live_Web_Editor-0ea5e9?style=flat-square" alt="Live Web Editor" />
+<img src="https://img.shields.io/badge/Case_Method-8b5cf6?style=flat-square" alt="Case Method" />
+<img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
+</p>
+<p>Google Antigravity AI skill (<code>/modul-ajar</code>), interactive web editor, and live catalog of <b>62 complete OBE 2026 Teaching Modules (950,000+ words)</b> — featuring 14 Learning Activities per module, Scopus/SINTA journal integrations, 4-step Case Method LKM, live A4 preview, and instant client-side Word (<code>.docx</code>) export via JSZip.</p>
+<p align="left">
+<a href="https://mariofahmi.github.io/modulajarppkn2026/" target="_blank"><img src="https://img.shields.io/badge/🚀_Launch_Portal-4F46E5?style=for-the-badge&logoColor=white" alt="Launch Portal"/></a>
+&nbsp;
+<a href="https://github.com/mariofahmi/modulajarppkn2026" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</p>
+<p align="right"><sub>🗓️ <code>2026-12-12</code></sub></p>
+</td>
+</tr>
+<tr>
+<td colspan="2" width="100%" valign="top">
 <h3 align="left">🌐 <a href="https://github.com/mariofahmi?tab=repositories&q=skill">All OBE 2026 AI Skills Ecosystem</a></h3>
 <p>
 <img src="https://img.shields.io/badge/Full_Ecosystem-6366f1?style=flat-square" alt="Full Ecosystem" />
 <img src="https://img.shields.io/badge/Google_Antigravity-4285F4?style=flat-square" alt="Google Antigravity" />
 <img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
 </p>
-<p>Integrated suite of Google Antigravity &amp; Agentic AI skills automating the entire academic lifecycle of OBE 2026 curriculum documents: <b>RPS, Course Contracts, Assessment Rubrics, Midterm Exams (UTS), Final Exams (UAS), and Lecture Journals (Jurnal Perkuliahan)</b>.</p>
+<p>Integrated suite of Google Antigravity &amp; Agentic AI skills automating the entire academic lifecycle of OBE 2026 curriculum documents: <b>RPS, Course Contracts, Teaching Modules (Modul Ajar), Assessment Rubrics, Midterm Exams (UTS), Final Exams (UAS), and Lecture Journals (Jurnal Perkuliahan)</b>.</p>
 <p align="left">
 <a href="https://github.com/mariofahmi?tab=repositories&q=skill" target="_blank"><img src="https://img.shields.io/badge/🔍_Explore_All_Skills-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="Explore All Skills"/></a>
 </p>
