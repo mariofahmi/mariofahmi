@@ -243,10 +243,10 @@ Just randomly designing gamification-based educational web applications, board g
 <p>
 <img src="https://img.shields.io/badge/Monorepo-6366f1?style=flat-square" alt="Monorepo" />
 <img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
-<img src="https://img.shields.io/badge/7_AI_Skills-10b981?style=flat-square" alt="7 AI Skills" />
+<img src="https://img.shields.io/badge/8_AI_Skills-10b981?style=flat-square" alt="8 AI Skills" />
 <img src="https://img.shields.io/badge/Google_Antigravity-4285F4?style=flat-square" alt="Google Antigravity" />
 </p>
-<p>Unified monorepo workspace &amp; all-in-one portal consolidating <b>7 OBE 2026 AI skills and simulators</b> for higher education: Course Contracts, RPS, Rubrics, Midterm Exams (UTS), Final Exams (UAS), Lecture Journals, and Teaching Modules (Modul Ajar).</p>
+<p>Unified monorepo workspace &amp; all-in-one portal consolidating <b>8 OBE 2026 AI skills and simulators</b> for higher education: Course Contracts, RPS, Rubrics, Midterm Exams (UTS), Final Exams (UAS), Lecture Journals, Teaching Modules (Modul Ajar), and Exam Verification (ISO 21001:2025).</p>
 <p align="left">
 <a href="https://mariofahmi.github.io/mariofahmi-edu-skill-forge/" target="_blank"><img src="https://img.shields.io/badge/🚀_Launch_Portal-4F46E5?style=for-the-badge&logoColor=white" alt="Launch Portal"/></a>
 &nbsp;
@@ -426,7 +426,7 @@ Just randomly designing gamification-based educational web applications, board g
 </td>
 </tr>
 <tr>
-<td colspan="2" width="100%" valign="top">
+<td width="50%" valign="top">
 <h3 align="left">📚 <a href="https://mariofahmi.github.io/modulajarppkn2026/">OBE Teaching Module (Modul Ajar) Skill</a></h3>
 <p>
 <img src="https://img.shields.io/badge/Antigravity_Skill-6366f1?style=flat-square" alt="Antigravity Skill" />
@@ -440,6 +440,22 @@ Just randomly designing gamification-based educational web applications, board g
 <a href="https://mariofahmi.github.io/modulajarppkn2026/" target="_blank"><img src="https://img.shields.io/badge/🚀_Launch_Portal-4F46E5?style=for-the-badge&logoColor=white" alt="Launch Portal"/></a>
 &nbsp;
 <a href="https://github.com/mariofahmi/modulajarppkn2026" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</p>
+<p align="right"><sub>🗓️ <code>2026-12-12</code></sub></p>
+</td>
+<td width="50%" valign="top">
+<h3 align="left">✅ <a href="https://mariofahmi.github.io/skillverifikasiSOAL/">OBE Exam Verification (ISO 21001:2025) Skill</a></h3>
+<p>
+<img src="https://img.shields.io/badge/Antigravity_Skill-6366f1?style=flat-square" alt="Antigravity Skill" />
+<img src="https://img.shields.io/badge/ISO_21001:2025-10b981?style=flat-square" alt="ISO 21001:2025" />
+<img src="https://img.shields.io/badge/19_Checklist_Items-0ea5e9?style=flat-square" alt="19 Checklist Items" />
+<img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
+</p>
+<p>Interactive 3-tab live editor and catalog of <b>62 Final Exam (UAS) Verification Forms</b> compliant with ISO 21001:2025 &amp; OBE 2026 — featuring 19 verification indicators (A1–E3), automatic 100% CPMK weight validation, clean A4 PDF printing, and client-side Word (<code>.docx</code>) export.</p>
+<p align="left">
+<a href="https://mariofahmi.github.io/skillverifikasiSOAL/" target="_blank"><img src="https://img.shields.io/badge/🚀_Launch_Portal-4F46E5?style=for-the-badge&logoColor=white" alt="Launch Portal"/></a>
+&nbsp;
+<a href="https://github.com/mariofahmi/skillverifikasiSOAL" target="_blank"><img src="https://img.shields.io/badge/GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 </p>
 <p align="right"><sub>🗓️ <code>2026-12-12</code></sub></p>
 </td>
