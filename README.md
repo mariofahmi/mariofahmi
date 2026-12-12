@@ -468,11 +468,11 @@ Just randomly designing gamification-based educational web applications, board g
 <img src="https://img.shields.io/badge/Google_Antigravity-4285F4?style=flat-square" alt="Google Antigravity" />
 <img src="https://img.shields.io/badge/OBE_2026-ec4899?style=flat-square" alt="OBE 2026" />
 </p>
-<p>Integrated suite of Google Antigravity &amp; Agentic AI skills automating the entire academic lifecycle of OBE 2026 curriculum documents: <b>RPS, Course Contracts, Teaching Modules (Modul Ajar), Assessment Rubrics, Midterm Exams (UTS), Final Exams (UAS), and Lecture Journals (Jurnal Perkuliahan)</b>.</p>
+<p>Integrated suite of Google Antigravity &amp; Agentic AI skills automating the entire academic lifecycle of OBE 2026 curriculum documents: <b>RPS, Course Contracts, Teaching Modules (Modul Ajar), Assessment Rubrics, Midterm Exams (UTS), Final Exams (UAS), Exam Verification (ISO 21001:2025), and Lecture Journals (Jurnal Perkuliahan)</b>.</p>
 <p align="left">
 <a href="https://github.com/mariofahmi?tab=repositories&q=skill" target="_blank"><img src="https://img.shields.io/badge/🔍_Explore_All_Skills-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="Explore All Skills"/></a>
 </p>
-<p align="right"><sub>🗓️ <code>2026-09-27</code></sub></p>
+<p align="right"><sub>🗓️ <code>2026-12-12</code></sub></p>
 </td>
 </tr>
 </table>
